@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake Mockup 3</title>
+    <style>
+      :root {
+        --paper: #f5ecd9;
+        --ink: #38291d;
+        --frame: #a27a56;
+        --field-a: #b8c78d;
+        --field-b: #98ae70;
+        --snake: #587343;
+        --snake-light: #77935e;
+        --mouse: #c6bbb4;
+        --accent: #955f5f;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(circle at top, rgba(255,255,255,0.5), transparent 40%),
+          linear-gradient(180deg, #efe4cd, #e5d6bb);
+        font-family: Georgia, serif;
+        color: var(--ink);
+      }
+      .frame {
+        width: min(92vw, 760px);
+        background: var(--paper);
+        border: 3px solid var(--frame);
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: 0 18px 44px rgba(44, 28, 12, 0.16);
+      }
+      .title {
+        margin: 0;
+        text-align: center;
+        font-size: clamp(2rem, 4vw, 3rem);
+      }
+      .subtitle {
+        text-align: center;
+        color: #755739;
+        margin: 8px 0 18px;
+      }
+      .board {
+        position: relative;
+        aspect-ratio: 1;
+        border-radius: 30px;
+        overflow: hidden;
+        border: 2px solid #8d9b69;
+        background:
+          radial-gradient(circle at 20% 20%, rgba(255,255,255,0.22), transparent 26%),
+          radial-gradient(circle at 80% 75%, rgba(255,255,255,0.16), transparent 22%),
+          linear-gradient(135deg, var(--field-a), var(--field-b));
+      }
+      .vine {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, transparent 24%, rgba(255,255,255,0.08) 25%, transparent 26%),
+          linear-gradient(transparent 24%, rgba(255,255,255,0.08) 25%, transparent 26%);
+        background-size: 12.5% 100%, 100% 12.5%;
+      }
+      .segment {
+        position: absolute;
+        width: 11%;
+        height: 11%;
+        background: linear-gradient(135deg, var(--snake-light), var(--snake));
+        border-radius: 50% 45% 50% 45%;
+        border: 2px solid rgba(53, 71, 38, 0.45);
+      }
+      .segment::after {
+        content: "";
+        position: absolute;
+        inset: 18% 20%;
+        border-radius: 999px;
+        border-top: 2px solid rgba(255,255,255,0.28);
+      }
+      .head {
+        width: 13%;
+        height: 12%;
+        border-radius: 52% 48% 45% 55%;
+      }
+      .head::before {
+        content: "";
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        right: 18px;
+        top: 18px;
+        background: #1d170f;
+        border-radius: 50%;
+        box-shadow: -18px 2px 0 #1d170f;
+      }
+      .mouse {
+        position: absolute;
+        width: 12%;
+        height: 8%;
+        right: 21%;
+        top: 28%;
+        background: linear-gradient(135deg, #d8ceca, var(--mouse));
+        border-radius: 55% 50% 55% 50%;
+        border: 2px solid rgba(88, 63, 50, 0.18);
+      }
+      .mouse::before,
+      .mouse::after {
+        content: "";
+        position: absolute;
+        width: 22%;
+        height: 34%;
+        top: -14%;
+        background: #d9c5c5;
+        border-radius: 50%;
+      }
+      .mouse::before { left: 12%; }
+      .mouse::after { right: 18%; }
+      .mouse-tail {
+        position: absolute;
+        width: 64px;
+        height: 42px;
+        border-bottom: 3px solid var(--accent);
+        border-right: 3px solid var(--accent);
+        border-radius: 0 0 80% 0;
+        right: -40px;
+        top: 16px;
+        transform: rotate(6deg);
+      }
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 16px;
+        color: #6b5137;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="frame">
+      <h1 class="title">Justin's First Application</h1>
+      <p class="subtitle">Option 3: Storybook Organic</p>
+      <div class="board">
+        <div class="vine"></div>
+        <div class="segment head" style="left: 53%; top: 47%;"></div>
+        <div class="segment" style="left: 44%; top: 48%;"></div>
+        <div class="segment" style="left: 35%; top: 49%;"></div>
+        <div class="segment" style="left: 27%; top: 53%;"></div>
+        <div class="segment" style="left: 29%; top: 62%;"></div>
+        <div class="segment" style="left: 38%; top: 63%;"></div>
+        <div class="mouse"><span class="mouse-tail"></span></div>
+      </div>
+      <div class="footer">
+        <span>Score card and board would stay minimal</span>
+        <span>More illustrated, less tile-like</span>
+      </div>
+    </section>
+  </body>
+  </html>

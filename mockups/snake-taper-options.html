@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake Taper Mockups</title>
+    <style>
+      :root {
+        --page: #efe6d4;
+        --card: #fff9f0;
+        --line: #b79d79;
+        --text: #2f2417;
+        --muted: #705a42;
+        --field-a: #dfe9b0;
+        --field-b: #d2e09e;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 28px;
+        font-family: Georgia, serif;
+        color: var(--text);
+        background: linear-gradient(180deg, #f7f0e3, var(--page));
+      }
+
+      h1 {
+        margin: 0;
+        text-align: center;
+        font-size: clamp(2rem, 4vw, 3rem);
+      }
+
+      .intro {
+        max-width: 860px;
+        margin: 12px auto 24px;
+        text-align: center;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 18px;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 14px;
+        box-shadow: 0 12px 26px rgba(60, 41, 18, 0.12);
+      }
+
+      .card h2 {
+        margin: 6px 0 6px;
+        font-size: 1.3rem;
+      }
+
+      .card p {
+        margin: 0 0 12px;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .preview {
+        aspect-ratio: 1.12;
+        border: 1px solid #cab18c;
+        border-radius: 14px;
+        overflow: hidden;
+        background:
+          linear-gradient(90deg, transparent 49%, rgba(84, 112, 53, 0.08) 50%, transparent 51%),
+          linear-gradient(transparent 49%, rgba(84, 112, 53, 0.08) 50%, transparent 51%),
+          linear-gradient(135deg, var(--field-a), var(--field-b));
+        background-size: 6.25% 100%, 100% 6.25%, cover;
+      }
+
+      svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .footer {
+        margin-top: 20px;
+        text-align: center;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Snake Taper Mockups</h1>
+    <p class="intro">
+      These are six body-shape directions for the snake only. Each starts wider at the head and narrows toward the tail so the whole creature reads as one tapered form rather than equal-width segments.
+    </p>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Option 1: Smooth Ribbon</h2>
+        <p>Cleanest continuous taper. Broad head and a very even narrowing body.</p>
+        <div class="preview">
+          <svg viewBox="0 0 640 420" aria-label="Smooth ribbon snake">
+            <defs>
+              <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#9af17d"/>
+                <stop offset="55%" stop-color="#57ab55"/>
+                <stop offset="100%" stop-color="#2e6d38"/>
+              </linearGradient>
+            </defs>
+            <path d="M492 164
+                     C447 139 400 145 364 177
+                     C324 212 279 232 219 233
+                     C183 234 144 220 118 198
+                     C94 178 94 145 123 133
+                     C162 117 220 120 269 141
+                     C332 168 377 163 412 140
+                     C438 124 464 121 490 128
+                     C523 136 540 167 528 191
+                     C519 208 501 214 481 209
+                     C465 205 451 195 443 182
+                     C435 170 437 155 447 146
+                     C457 137 474 136 492 164 Z"
+                  fill="url(#g1)" fill-opacity="0.76"/>
+            <path d="M506 164
+                     C475 153 463 171 472 187"
+                  fill="none" stroke="rgba(238,255,220,0.5)" stroke-width="10" stroke-linecap="round"/>
+            <ellipse cx="498" cy="163" rx="42" ry="32" fill="rgba(94,173,85,0.9)" stroke="#2f6f36" stroke-width="3"/>
+            <circle cx="513" cy="154" r="6.5" fill="#fff"/>
+            <circle cx="515" cy="154" r="3" fill="#111"/>
+            <circle cx="513" cy="172" r="6.5" fill="#fff"/>
+            <circle cx="515" cy="172" r="3" fill="#111"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Option 2: Strong Taper</h2>
+        <p>More dramatic narrowing. The back half drops off faster for a clearer tail silhouette.</p>
+        <div class="preview">
+          <svg viewBox="0 0 640 420" aria-label="Strong taper snake">
+            <defs>
+              <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#9af17d"/>
+                <stop offset="50%" stop-color="#57ab55"/>
+                <stop offset="100%" stop-color="#2f6f36"/>
+              </linearGradient>
+            </defs>
+            <path d="M505 148
+                     C460 124 414 133 380 165
+                     C345 198 312 214 259 219
+                     C210 223 161 212 126 189
+                     C101 172 95 142 117 126
+                     C145 107 196 108 249 127
+                     C304 147 355 146 396 124
+                     C429 107 467 107 500 120
+                     C529 132 544 158 540 180
+                     C536 201 518 214 491 216
+                     C468 217 449 208 439 194
+                     C428 178 429 159 441 149
+                     C454 137 476 137 505 148 Z"
+                  fill="url(#g2)" fill-opacity="0.72"/>
+            <path d="M507 149 C480 142 456 165 461 191"
+                  fill="none" stroke="rgba(238,255,220,0.5)" stroke-width="9" stroke-linecap="round"/>
+            <ellipse cx="502" cy="149" rx="44" ry="34" fill="rgba(94,173,85,0.92)" stroke="#2f6f36" stroke-width="3"/>
+            <circle cx="518" cy="140" r="6.5" fill="#fff"/>
+            <circle cx="520" cy="140" r="3" fill="#111"/>
+            <circle cx="518" cy="159" r="6.5" fill="#fff"/>
+            <circle cx="520" cy="159" r="3" fill="#111"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Option 3: Gentle S-Curve</h2>
+        <p>More natural curve with a subtle taper. Softer and more animal-like.</p>
+        <div class="preview">
+          <svg viewBox="0 0 640 420" aria-label="Gentle S curve snake">
+            <defs>
+              <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#9df181"/>
+                <stop offset="52%" stop-color="#5aad58"/>
+                <stop offset="100%" stop-color="#316f39"/>
+              </linearGradient>
+            </defs>
+            <path d="M500 232
+                     C462 250 419 243 384 215
+                     C350 188 310 160 257 151
+                     C208 143 161 152 128 169
+                     C103 182 97 208 115 225
+                     C138 246 188 255 244 246
+                     C296 238 338 215 370 186
+                     C403 157 444 145 485 156
+                     C517 165 536 187 535 209
+                     C534 230 516 240 491 240
+                     C472 240 454 232 444 219
+                     C434 206 435 191 446 181
+                     C458 169 478 170 500 232 Z"
+                  fill="url(#g3)" fill-opacity="0.74"/>
+            <path d="M505 222 C474 222 458 207 458 190"
+                  fill="none" stroke="rgba(238,255,220,0.48)" stroke-width="10" stroke-linecap="round"/>
+            <ellipse cx="504" cy="226" rx="42" ry="31" fill="rgba(95,175,86,0.9)" stroke="#2f6f36" stroke-width="3"/>
+            <circle cx="518" cy="218" r="6.5" fill="#fff"/>
+            <circle cx="520" cy="218" r="3" fill="#111"/>
+            <circle cx="518" cy="235" r="6.5" fill="#fff"/>
+            <circle cx="520" cy="235" r="3" fill="#111"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Option 4: Head-Heavy</h2>
+        <p>The front third is noticeably broader, then the body gradually narrows into a thin tail.</p>
+        <div class="preview">
+          <svg viewBox="0 0 640 420" aria-label="Head heavy taper snake">
+            <defs>
+              <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#a1f483"/>
+                <stop offset="50%" stop-color="#5cad57"/>
+                <stop offset="100%" stop-color="#316d37"/>
+              </linearGradient>
+            </defs>
+            <path d="M514 170
+                     C468 138 414 142 373 178
+                     C338 209 299 227 246 232
+                     C196 237 151 227 119 205
+                     C95 189 89 160 106 143
+                     C127 123 170 118 219 124
+                     C286 133 332 135 373 118
+                     C417 99 474 102 515 124
+                     C541 138 553 160 550 180
+                     C546 202 529 216 504 216
+                     C484 216 466 207 456 193
+                     C447 180 449 163 459 154
+                     C471 143 492 145 514 170 Z"
+                  fill="url(#g4)" fill-opacity="0.75"/>
+            <path d="M518 169 C487 159 469 174 475 191"
+                  fill="none" stroke="rgba(238,255,220,0.46)" stroke-width="10" stroke-linecap="round"/>
+            <ellipse cx="514" cy="169" rx="47" ry="35" fill="rgba(96,176,87,0.93)" stroke="#2f6f36" stroke-width="3"/>
+            <circle cx="531" cy="160" r="6.5" fill="#fff"/>
+            <circle cx="533" cy="160" r="3" fill="#111"/>
+            <circle cx="531" cy="179" r="6.5" fill="#fff"/>
+            <circle cx="533" cy="179" r="3" fill="#111"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Option 5: Needle Tail</h2>
+        <p>Closest to a classic snake silhouette with a very narrow finishing tail.</p>
+        <div class="preview">
+          <svg viewBox="0 0 640 420" aria-label="Needle tail snake">
+            <defs>
+              <linearGradient id="g5" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#9cf17f"/>
+                <stop offset="48%" stop-color="#58aa55"/>
+                <stop offset="100%" stop-color="#2f6d36"/>
+              </linearGradient>
+            </defs>
+            <path d="M496 244
+                     C463 259 428 255 389 228
+                     C347 199 306 175 250 170
+                     C197 166 151 176 121 193
+                     C101 205 97 221 111 234
+                     C133 254 183 264 237 260
+                     C302 255 354 225 390 190
+                     C422 160 451 149 482 152
+                     C513 155 533 172 536 194
+                     C538 212 526 225 505 228
+                     C489 230 474 225 466 214
+                     C458 203 460 189 471 180
+                     C480 172 491 173 496 244 Z"
+                  fill="url(#g5)" fill-opacity="0.72"/>
+            <path d="M497 233 C482 222 477 204 485 185"
+                  fill="none" stroke="rgba(238,255,220,0.48)" stroke-width="9" stroke-linecap="round"/>
+            <ellipse cx="500" cy="236" rx="40" ry="30" fill="rgba(96,175,87,0.9)" stroke="#2f6f36" stroke-width="3"/>
+            <circle cx="514" cy="228" r="6.5" fill="#fff"/>
+            <circle cx="516" cy="228" r="3" fill="#111"/>
+            <circle cx="514" cy="245" r="6.5" fill="#fff"/>
+            <circle cx="516" cy="245" r="3" fill="#111"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Option 6: Broad Body, Fine Tail</h2>
+        <p>The mid-body stays fuller for longer, but the final section pinches down more dramatically.</p>
+        <div class="preview">
+          <svg viewBox="0 0 640 420" aria-label="Broad body fine tail snake">
+            <defs>
+              <linearGradient id="g6" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#a0f381"/>
+                <stop offset="54%" stop-color="#5cad58"/>
+                <stop offset="100%" stop-color="#2f6d37"/>
+              </linearGradient>
+            </defs>
+            <path d="M506 156
+                     C459 132 408 139 367 171
+                     C326 203 289 220 230 224
+                     C186 227 144 216 116 196
+                     C92 180 90 150 113 136
+                     C143 118 192 117 248 132
+                     C311 149 358 149 403 129
+                     C438 113 476 114 507 128
+                     C535 140 551 161 549 181
+                     C547 201 531 214 506 216
+                     C482 218 461 211 449 198
+                     C438 185 438 168 450 157
+                     C462 146 481 145 506 156 Z"
+                  fill="url(#g6)" fill-opacity="0.74"/>
+            <path d="M510 156 C481 149 459 167 464 191"
+                  fill="none" stroke="rgba(238,255,220,0.5)" stroke-width="10" stroke-linecap="round"/>
+            <ellipse cx="507" cy="156" rx="43" ry="32" fill="rgba(96,176,87,0.92)" stroke="#2f6f36" stroke-width="3"/>
+            <circle cx="522" cy="147" r="6.5" fill="#fff"/>
+            <circle cx="524" cy="147" r="3" fill="#111"/>
+            <circle cx="522" cy="165" r="6.5" fill="#fff"/>
+            <circle cx="524" cy="165" r="3" fill="#111"/>
+          </svg>
+        </div>
+      </article>
+    </section>
+
+    <p class="footer">Reply with 1, 2, 3, 4, 5, or 6 and I’ll apply that taper style to the game snake.</p>
+  </body>
+  </html>

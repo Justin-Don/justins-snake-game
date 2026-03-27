@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #171f12;
+        --panel: #e6d7a8;
+        --panel-dark: #c7b27a;
+        --line: #5f4a23;
+        --text: #23180b;
+        --muted: #5b4a25;
+        --accent: #8c6a1f;
+        --snake: #4e9b50;
+        --snake-dark: #2f6f36;
+        --food: #c8b8b0;
+        --food-accent: #b87e93;
+        --cell-a: #7d8f47;
+        --cell-b: #657738;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Georgia, "Times New Roman", serif;
+        background:
+          radial-gradient(circle at top, rgba(255, 220, 132, 0.16), transparent 28%),
+          linear-gradient(180deg, #233018, var(--bg));
+        color: var(--text);
+      }
+      .app {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      .panel {
+        width: min(100%, 560px);
+        background: linear-gradient(180deg, #efe2b6, var(--panel));
+        border: 4px solid var(--line);
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow:
+          0 0 0 4px var(--panel-dark),
+          0 18px 45px rgba(0, 0, 0, 0.28);
+      }
+      .title {
+        margin: 0 0 16px;
+        font-size: clamp(1.75rem, 3vw, 2.4rem);
+        line-height: 1.1;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--line);
+        text-shadow: 1px 1px 0 #f7edcb;
+      }
+      .hud, .actions, .controls {
+        display: flex;
+        gap: 12px;
+      }
+      .hud {
+        justify-content: space-between;
+        margin-bottom: 16px;
+        padding: 10px 12px;
+        border: 3px solid var(--line);
+        background: rgba(255, 245, 203, 0.65);
+      }
+      .label {
+        margin: 0 0 4px;
+        color: var(--muted);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+      .value {
+        margin: 0;
+        font-size: 1.25rem;
+        color: var(--line);
+      }
+      .board-frame {
+        border: 4px solid var(--line);
+        border-radius: 8px;
+        background: #cdbb83;
+        padding: 10px;
+        overflow: hidden;
+        box-shadow: inset 0 0 0 3px #efe4bb;
+      }
+      .board-shell {
+        position: relative;
+      }
+      .board {
+        display: grid;
+        grid-template-columns: repeat(16, minmax(0, 1fr));
+        gap: 2px;
+        aspect-ratio: 1;
+        background: linear-gradient(135deg, var(--cell-a), var(--cell-b));
+        background-size: cover;
+        padding: 6px;
+        border-radius: 4px;
+      }
+      .cell {
+        background: transparent;
+      }
+      .snake-overlay, .food-overlay {
+        position: absolute;
+        inset: 6px;
+        pointer-events: none;
+      }
+      .snake-overlay {
+        width: calc(100% - 12px);
+        height: calc(100% - 12px);
+      }
+      .food-overlay {
+        display: grid;
+        grid-template-columns: repeat(16, minmax(0, 1fr));
+        grid-template-rows: repeat(16, minmax(0, 1fr));
+        gap: 2px;
+      }
+      .cell-food-target { opacity: 0; }
+      .mouse {
+        position: relative;
+        width: 92%;
+        height: 74%;
+        align-self: center;
+        justify-self: center;
+        background: linear-gradient(135deg, #d4ccca, var(--food));
+        border-radius: 58% 50% 55% 55%;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.1);
+        transform: rotate(-12deg);
+      }
+      .mouse-ear {
+        position: absolute;
+        width: 24%;
+        height: 30%;
+        top: -12%;
+        background: #bbb0b3;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        border-radius: 50%;
+      }
+      .mouse-ear-left { left: 12%; }
+      .mouse-ear-right { right: 18%; }
+      .mouse-eye {
+        position: absolute;
+        width: 7%;
+        height: 7%;
+        right: 22%;
+        top: 40%;
+        background: #191919;
+        border-radius: 50%;
+      }
+      .mouse-nose {
+        position: absolute;
+        width: 10%;
+        height: 10%;
+        right: 5%;
+        top: 47%;
+        background: var(--food-accent);
+        border-radius: 50%;
+      }
+      .mouse-whiskers {
+        position: absolute;
+        right: -1%;
+        top: 48%;
+        width: 28%;
+        height: 26%;
+      }
+      .mouse-whiskers::before,
+      .mouse-whiskers::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        border-top: 1px solid rgba(72, 58, 58, 0.55);
+      }
+      .mouse-whiskers::before {
+        top: 4px;
+        transform: rotate(10deg);
+      }
+      .mouse-whiskers::after {
+        bottom: 4px;
+        transform: rotate(-10deg);
+      }
+      .mouse-tail {
+        position: absolute;
+        width: 78%;
+        height: 92%;
+        left: -44%;
+        top: 18%;
+        border: 3px solid transparent;
+        border-left-color: var(--food-accent);
+        border-bottom-color: var(--food-accent);
+        border-radius: 50%;
+        transform: rotate(20deg);
+      }
+      .actions, .controls { margin-top: 16px; }
+      .controls {
+        flex-direction: column;
+        align-items: center;
+      }
+      .controls-row {
+        display: flex;
+        gap: 12px;
+      }
+      button {
+        border: 3px solid var(--line);
+        background: linear-gradient(180deg, #f7ebc2, #d8be76);
+        color: var(--line);
+        padding: 10px 14px;
+        font: inherit;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        cursor: pointer;
+        box-shadow: inset 0 0 0 2px #f8efcd;
+      }
+      button:hover { background: linear-gradient(180deg, #fff1c9, #e0c57a); }
+      .help {
+        margin: 16px 0 0;
+        color: var(--muted);
+        line-height: 1.5;
+        padding: 10px 12px;
+        border: 3px solid var(--line);
+        background: rgba(255, 245, 203, 0.65);
+      }
+      @media (max-width: 640px) {
+        .panel { padding: 16px; }
+        .actions { flex-wrap: wrap; }
+        button { flex: 1 1 120px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <h1 class="title">Justin's First Application</h1>
+        <header class="hud">
+          <div>
+            <p class="label">Hero's Score</p>
+            <p class="value" id="score">0</p>
+          </div>
+          <div>
+            <p class="label">Quest Status</p>
+            <p class="value" id="status">Ready</p>
+          </div>
+        </header>
+
+        <div class="board-frame">
+          <div class="board-shell">
+            <div id="board" class="board" role="grid" aria-label="Snake game board"></div>
+            <svg id="snake-overlay" class="snake-overlay" aria-hidden="true"></svg>
+            <div id="food-overlay" class="food-overlay" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="start-button">Begin Quest</button>
+          <button type="button" id="pause-button">Hold Quest</button>
+          <button type="button" id="restart-button">Restart</button>
+        </div>
+
+        <div class="controls" aria-label="On-screen controls">
+          <button type="button" data-direction="up">North</button>
+          <div class="controls-row">
+            <button type="button" data-direction="left">West</button>
+            <button type="button" data-direction="down">South</button>
+            <button type="button" data-direction="right">East</button>
+          </div>
+        </div>
+
+        <p class="help">
+          Guide the serpent with arrow keys or WASD. Press Space to hold your quest and Enter to begin anew.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      const GRID_SIZE = 16;
+      const INITIAL_DIRECTION = "right";
+      const TICK_MS = 160;
+
+      const DIRECTION_VECTORS = {
+        up: { x: 0, y: -1 },
+        down: { x: 0, y: 1 },
+        left: { x: -1, y: 0 },
+        right: { x: 1, y: 0 }
+      };
+
+      const OPPOSITE_DIRECTIONS = {
+        up: "down",
+        down: "up",
+        left: "right",
+        right: "left"
+      };
+
+      function createInitialSnake(size) {
+        const start = Math.floor(size / 2);
+        return [
+          { x: start, y: start },
+          { x: start - 1, y: start },
+          { x: start - 2, y: start }
+        ];
+      }
+
+      function getNextFoodPosition(size, snake) {
+        const occupied = new Set(snake.map(({ x, y }) => `${x},${y}`));
+        const openCells = [];
+
+        for (let y = 0; y < size; y += 1) {
+          for (let x = 0; x < size; x += 1) {
+            const key = `${x},${y}`;
+            if (!occupied.has(key)) {
+              openCells.push({ x, y });
+            }
+          }
+        }
+
+        if (openCells.length === 0) {
+          return null;
+        }
+
+        return openCells[Math.floor(Math.random() * openCells.length)];
+      }
+
+      function createInitialState() {
+        const snake = createInitialSnake(GRID_SIZE);
+        return {
+          size: GRID_SIZE,
+          snake,
+          direction: INITIAL_DIRECTION,
+          pendingDirection: INITIAL_DIRECTION,
+          food: getNextFoodPosition(GRID_SIZE, snake),
+          score: 0,
+          status: "ready"
+        };
+      }
+
+      function setDirection(state, nextDirection) {
+        if (!(nextDirection in DIRECTION_VECTORS)) {
+          return state;
+        }
+
+        if (OPPOSITE_DIRECTIONS[state.direction] === nextDirection) {
+          return state;
+        }
+
+        return { ...state, pendingDirection: nextDirection };
+      }
+
+      function startGame(state) {
+        if (state.status === "game-over") {
+          return state;
+        }
+
+        return { ...state, status: "running" };
+      }
+
+      function togglePause(state) {
+        if (state.status === "game-over" || state.status === "ready") {
+          return state;
+        }
+
+        return {
+          ...state,
+          status: state.status === "paused" ? "running" : "paused"
+        };
+      }
+
+      function positionsEqual(a, b) {
+        return Boolean(a && b) && a.x === b.x && a.y === b.y;
+      }
+
+      function isOutsideBoard(position, size) {
+        return position.x < 0 || position.x >= size || position.y < 0 || position.y >= size;
+      }
+
+      function stepGame(state) {
+        if (state.status !== "running") {
+          return state;
+        }
+
+        const direction = state.pendingDirection;
+        const vector = DIRECTION_VECTORS[direction];
+        const head = state.snake[0];
+        const nextHead = { x: head.x + vector.x, y: head.y + vector.y };
+
+        if (isOutsideBoard(nextHead, state.size)) {
+          return { ...state, direction, status: "game-over" };
+        }
+
+        const willEat = positionsEqual(nextHead, state.food);
+        const bodyToCheck = willEat ? state.snake : state.snake.slice(0, -1);
+
+        if (bodyToCheck.some((segment) => positionsEqual(segment, nextHead))) {
+          return { ...state, direction, status: "game-over" };
+        }
+
+        const nextSnake = [nextHead, ...state.snake];
+        let nextFood = state.food;
+        let nextScore = state.score;
+
+        if (willEat) {
+          nextScore += 1;
+          nextFood = getNextFoodPosition(state.size, nextSnake);
+        } else {
+          nextSnake.pop();
+        }
+
+        return {
+          ...state,
+          snake: nextSnake,
+          direction,
+          pendingDirection: direction,
+          food: nextFood,
+          score: nextScore,
+          status: nextFood === null ? "game-over" : state.status
+        };
+      }
+
+      function getCellType(state, x, y) {
+        const isFood = state.food && state.food.x === x && state.food.y === y;
+        const snakeIndex = state.snake.findIndex((segment) => segment.x === x && segment.y === y);
+
+        if (snakeIndex === 0) {
+          return "head";
+        }
+
+        if (snakeIndex > 0) {
+          return "snake";
+        }
+
+        if (isFood) {
+          return "food";
+        }
+
+        return "empty";
+      }
+
+      const board = document.querySelector("#board");
+      const snakeOverlay = document.querySelector("#snake-overlay");
+      const foodOverlay = document.querySelector("#food-overlay");
+      const scoreValue = document.querySelector("#score");
+      const statusValue = document.querySelector("#status");
+      const startButton = document.querySelector("#start-button");
+      const pauseButton = document.querySelector("#pause-button");
+      const restartButton = document.querySelector("#restart-button");
+      const directionButtons = document.querySelectorAll("[data-direction]");
+
+      let state = createInitialState();
+      let timerId = null;
+
+      function formatStatus(status) {
+        if (status === "ready") {
+          return "At Rest";
+        }
+        if (status === "running") {
+          return "In Quest";
+        }
+        if (status === "paused") {
+          return "Quest Held";
+        }
+        if (status === "game-over") {
+          return "Fallen";
+        }
+        return status;
+      }
+
+      function render() {
+        scoreValue.textContent = String(state.score);
+        statusValue.textContent = formatStatus(state.status);
+
+        board.replaceChildren();
+
+        for (let y = 0; y < state.size; y += 1) {
+          for (let x = 0; x < state.size; x += 1) {
+            const cell = document.createElement("div");
+            const type = getCellType(state, x, y);
+            cell.className = `cell${type === "food" ? " cell-food-target" : ""}`;
+            board.append(cell);
+          }
+        }
+        renderSnakeOverlay();
+        renderFoodOverlay();
+      }
+
+      function renderSnakeOverlay() {
+        const viewBoxSize = state.size * 100;
+        snakeOverlay.setAttribute("viewBox", `0 0 ${viewBoxSize} ${viewBoxSize}`);
+
+        if (state.snake.length === 0) {
+          snakeOverlay.replaceChildren();
+          return;
+        }
+
+        const points = state.snake.map((segment) => `${segment.x * 100 + 50},${segment.y * 100 + 50}`).join(" ");
+        const head = state.snake[0];
+        const neck = state.snake[1] || head;
+        const tail = state.snake[state.snake.length - 1];
+        const preTail = state.snake[state.snake.length - 2] || tail;
+        const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+        defs.innerHTML = `
+          <linearGradient id="snake-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#92e77b"></stop>
+            <stop offset="50%" stop-color="#58ab55"></stop>
+            <stop offset="100%" stop-color="#2f6f36"></stop>
+          </linearGradient>
+        `;
+
+        const shadow = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        shadow.setAttribute("points", points);
+        shadow.setAttribute("fill", "none");
+        shadow.setAttribute("stroke", "rgba(34, 66, 29, 0.18)");
+        shadow.setAttribute("stroke-width", "60");
+        shadow.setAttribute("stroke-linecap", "round");
+        shadow.setAttribute("stroke-linejoin", "round");
+        shadow.setAttribute("transform", "translate(6 8)");
+
+        const body = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        body.setAttribute("points", points);
+        body.setAttribute("fill", "none");
+        body.setAttribute("stroke", "url(#snake-gradient)");
+        body.setAttribute("stroke-width", "54");
+        body.setAttribute("stroke-opacity", "0.78");
+        body.setAttribute("stroke-linecap", "round");
+        body.setAttribute("stroke-linejoin", "round");
+
+        const stripe = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        stripe.setAttribute("points", points);
+        stripe.setAttribute("fill", "none");
+        stripe.setAttribute("stroke", "rgba(235, 255, 214, 0.52)");
+        stripe.setAttribute("stroke-width", "18");
+        stripe.setAttribute("stroke-opacity", "0.5");
+        stripe.setAttribute("stroke-linecap", "round");
+        stripe.setAttribute("stroke-linejoin", "round");
+        stripe.setAttribute("stroke-dasharray", "1 34");
+
+        group.append(defs, shadow, body, stripe, createTailPolygon(tail, preTail), createHeadGroup(head, neck));
+        snakeOverlay.replaceChildren(group);
+      }
+
+      function createHeadGroup(head, neck) {
+        const angle = Math.atan2(head.y - neck.y, head.x - neck.x) * (180 / Math.PI);
+        const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        group.setAttribute("transform", `translate(${head.x * 100 + 50} ${head.y * 100 + 50}) rotate(${angle})`);
+        group.innerHTML = `
+          <ellipse cx="0" cy="0" rx="38" ry="31" fill="#5ead55" stroke="#2f6f36" stroke-width="3"></ellipse>
+          <ellipse cx="-10" cy="-9" rx="13" ry="11" fill="rgba(255,255,255,0.14)"></ellipse>
+          <circle cx="12" cy="-9" r="6.5" fill="#fff"></circle>
+          <circle cx="14" cy="-9" r="3" fill="#111"></circle>
+          <circle cx="12" cy="9" r="6.5" fill="#fff"></circle>
+          <circle cx="14" cy="9" r="3" fill="#111"></circle>
+          <path d="M 33 0 C 46 -2, 56 -2, 70 0" stroke="#b54f6a" stroke-width="4.5" stroke-linecap="round" fill="none"></path>
+          <path d="M 70 0 L 83 -7" stroke="#b54f6a" stroke-width="2.5" stroke-linecap="round"></path>
+          <path d="M 70 0 L 83 7" stroke="#b54f6a" stroke-width="2.5" stroke-linecap="round"></path>
+        `;
+        return group;
+      }
+
+      function createTailPolygon(tail, preTail) {
+        const dx = tail.x - preTail.x;
+        const dy = tail.y - preTail.y;
+        const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+        const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        group.setAttribute("transform", `translate(${tail.x * 100 + 50} ${tail.y * 100 + 50}) rotate(${angle})`);
+        group.innerHTML = `
+          <path d="M 10 0 C -2 -11, -18 -13, -38 0 C -18 13, -2 11, 10 0 Z" fill="rgba(55, 124, 61, 0.88)"></path>
+          <path d="M -2 0 C -14 -5, -24 -5, -34 0 C -24 5, -14 5, -2 0 Z" fill="rgba(235, 255, 214, 0.24)"></path>
+          <ellipse cx="-30" cy="0" rx="7" ry="4.5" fill="rgba(55, 124, 61, 0.78)"></ellipse>
+        `;
+        return group;
+      }
+
+      function renderFoodOverlay() {
+        foodOverlay.replaceChildren();
+
+        if (!state.food) {
+          return;
+        }
+
+        const mouse = document.createElement("div");
+        mouse.className = "mouse";
+        mouse.style.gridColumnStart = String(state.food.x + 1);
+        mouse.style.gridRowStart = String(state.food.y + 1);
+        mouse.innerHTML = `
+          <span class="mouse-ear mouse-ear-left"></span>
+          <span class="mouse-ear mouse-ear-right"></span>
+          <span class="mouse-eye"></span>
+          <span class="mouse-nose"></span>
+          <span class="mouse-whiskers"></span>
+          <span class="mouse-tail"></span>
+        `;
+        foodOverlay.append(mouse);
+      }
+
+      function syncTimer() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+
+        if (state.status === "running") {
+          timerId = window.setInterval(() => {
+            state = stepGame(state);
+            render();
+            syncTimer();
+          }, TICK_MS);
+        }
+      }
+
+      function restart() {
+        state = createInitialState();
+        render();
+        syncTimer();
+      }
+
+      function handleDirection(nextDirection) {
+        state = setDirection(state, nextDirection);
+
+        if (state.status === "ready") {
+          state = startGame(state);
+        }
+
+        render();
+        syncTimer();
+      }
+
+      function toggleGamePause() {
+        state = state.status === "ready" ? startGame(state) : togglePause(state);
+        render();
+        syncTimer();
+      }
+
+      document.addEventListener("keydown", (event) => {
+        const key = event.key.toLowerCase();
+        const directionMap = {
+          arrowup: "up",
+          w: "up",
+          arrowdown: "down",
+          s: "down",
+          arrowleft: "left",
+          a: "left",
+          arrowright: "right",
+          d: "right"
+        };
+
+        if (key in directionMap) {
+          event.preventDefault();
+          handleDirection(directionMap[key]);
+          return;
+        }
+
+        if (key === " ") {
+          event.preventDefault();
+          toggleGamePause();
+          return;
+        }
+
+        if (key === "enter") {
+          event.preventDefault();
+          restart();
+        }
+      });
+
+      startButton.addEventListener("click", () => {
+        state = startGame(state);
+        render();
+        syncTimer();
+      });
+
+      pauseButton.addEventListener("click", toggleGamePause);
+      restartButton.addEventListener("click", restart);
+
+      for (const button of directionButtons) {
+        button.addEventListener("click", () => {
+          handleDirection(button.dataset.direction);
+        });
+      }
+
+      render();
+    </script>
+  </body>
+  </html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <h1 class="title">Justin's First Application</h1>
+        <header class="hud">
+          <div>
+            <p class="label">Hero's Score</p>
+            <p class="value" id="score">0</p>
+          </div>
+          <div>
+            <p class="label">Quest Status</p>
+            <p class="value" id="status">Ready</p>
+          </div>
+        </header>
+
+        <div class="board-frame">
+          <div class="board-shell">
+            <div
+              id="board"
+              class="board"
+              role="grid"
+              aria-label="Snake game board"
+            ></div>
+            <svg id="snake-overlay" class="snake-overlay" aria-hidden="true"></svg>
+            <div id="food-overlay" class="food-overlay" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="start-button">Begin Quest</button>
+          <button type="button" id="pause-button">Hold Quest</button>
+          <button type="button" id="restart-button">Restart</button>
+        </div>
+
+        <div class="controls" aria-label="On-screen controls">
+          <button type="button" data-direction="up">North</button>
+          <div class="controls-row">
+            <button type="button" data-direction="left">West</button>
+            <button type="button" data-direction="down">South</button>
+            <button type="button" data-direction="right">East</button>
+          </div>
+        </div>
+
+        <p class="help">
+          Guide the serpent with arrow keys or WASD. Press Space to hold your quest and Enter to begin anew.
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+  </html>

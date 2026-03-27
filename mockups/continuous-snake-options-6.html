@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>6 Continuous Snake Options</title>
+    <style>
+      :root {
+        --page: #efe6d4;
+        --card: #fff9f0;
+        --line: #b79d79;
+        --text: #2f2417;
+        --muted: #705a42;
+        --field-a: #dfe9b0;
+        --field-b: #d2e09e;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 28px;
+        font-family: Georgia, serif;
+        color: var(--text);
+        background: linear-gradient(180deg, #f7f0e3, var(--page));
+      }
+      h1 {
+        margin: 0;
+        text-align: center;
+        font-size: clamp(2rem, 4vw, 3rem);
+      }
+      .intro {
+        max-width: 920px;
+        margin: 12px auto 24px;
+        text-align: center;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 14px;
+        box-shadow: 0 12px 26px rgba(60, 41, 18, 0.12);
+      }
+      .card h2 {
+        margin: 6px 0;
+        font-size: 1.2rem;
+      }
+      .card p {
+        margin: 0 0 12px;
+        color: var(--muted);
+        line-height: 1.4;
+        min-height: 3em;
+      }
+      .preview {
+        aspect-ratio: 1.18;
+        border: 1px solid #cab18c;
+        border-radius: 14px;
+        overflow: hidden;
+        background:
+          linear-gradient(90deg, transparent 49%, rgba(84, 112, 53, 0.08) 50%, transparent 51%),
+          linear-gradient(transparent 49%, rgba(84, 112, 53, 0.08) 50%, transparent 51%),
+          linear-gradient(135deg, var(--field-a), var(--field-b));
+        background-size: 6.25% 100%, 100% 6.25%, cover;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .footer {
+        margin-top: 20px;
+        text-align: center;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>6 Continuous Snake Options</h1>
+    <p class="intro">
+      These six options use a single continuous silhouette: no gap between head and body, widest at the head, then a gradual taper all the way to the tail.
+    </p>
+
+    <section class="grid">
+      <article class="card">
+        <h2>1. Gentle Taper</h2>
+        <p>Softest transition from head into body, then a steady natural narrowing.</p>
+        <div class="preview">
+          <svg viewBox="0 0 640 420">
+            <defs>
+              <linearGradient id="s1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#a2f485"/>
+                <stop offset="55%" stop-color="#5cab58"/>
+                <stop offset="100%" stop-color="#2f6d37"/>
+              </linearGradient>
+            </defs>
+            <path d="M98 208
+                     C142 192 200 188 266 188
+                     C328 188 377 176 420 151
+                     C448 135 474 127 498 130
+                     C525 134 544 151 547 171
+                     C550 193 538 209 516 214
+                     C494 219 473 214 460 202
+                     C447 189 446 173 454 161
+                     C462 149 477 143 495 143
+                     C474 141 449 149 423 165
+                     C382 190 332 203 272 204
+                     C211 205 159 203 118 217
+                     C100 223 89 219 88 212
+                     C87 205 90 201 98 208 Z"
+                  fill="url(#s1)" fill-opacity="0.76"/>
+            <circle cx="522" cy="173" r="6.5" fill="#fff"/>
+            <circle cx="524" cy="173" r="3" fill="#111"/>
+            <circle cx="522" cy="191" r="6.5" fill="#fff"/>
+            <circle cx="524" cy="191" r="3" fill="#111"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>2. Strong Head</h2>
+        <p>Clear broad front with a direct body connection and a stronger tail finish.</p>
+        <div class="preview">
+          <svg viewBox="0 0 640 420">
+            <defs>
+              <linearGradient id="s2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#9ef181"/>
+                <stop offset="54%" stop-color="#5aac57"/>
+                <stop offset="100%" stop-color="#2f6c36"/>
+              </linearGradient>
+            </defs>
+            <path d="M94 220
+                     C139 200 202 193 276 192
+                     C340 191 389 177 430 150
+                     C454 134 477 127 500 130
+                     C527 133 546 149 551 169
+                     C556 190 545 208 523 214
+                     C500 220 478 214 463 201
+                     C450 189 448 172 455 160
+                     C463 148 478 141 497 141
+                     C476 140 452 148 427 166
+                     C387 194 336 208 276 209
+                     C207 210 152 208 111 230
+                     C98 236 88 234 84 227
+                     C81 221 84 216 94 220 Z"
+                  fill="url(#s2)" fill-opacity="0.75"/>
+            <circle cx="525" cy="170" r="6.5" fill="#fff"/>
+            <circle cx="527" cy="170" r="3" fill="#111"/>
+            <circle cx="525" cy="188" r="6.5" fill="#fff"/>
+            <circle cx="527" cy="188" r="3" fill="#111"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>3. Body-Forward</h2>
+        <p>Holds width slightly longer behind the head before tapering into a slim tail.</p>
+        <div class="preview">
+          <svg viewBox="0 0 640 420">
+            <defs>
+              <linearGradient id="s3" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#a1f383"/>
+                <stop offset="58%" stop-color="#5cad58"/>
+                <stop offset="100%" stop-color="#306d38"/>
+              </linearGradient>
+            </defs>
+            <path d="M92 201
+                     C138 188 198 188 268 194
+                     C333 199 383 187 425 159
+                     C451 142 475 134 498 136
+                     C523 138 542 154 547 173
+                     C552 194 541 210 519 216
+                     C496 221 474 215 461 202
+                     C449 190 447 174 454 163
+                     C462 152 476 146 493 147
+                     C471 144 447 150 422 169
+                     C382 199 332 214 273 214
+                     C209 214 157 207 115 211
+                     C97 213 87 211 84 206
+                     C81 201 84 198 92 201 Z"
+                  fill="url(#s3)" fill-opacity="0.74"/>
+            <circle cx="521" cy="174" r="6.5" fill="#fff"/>
+            <circle cx="523" cy="174" r="3" fill="#111"/>
+            <circle cx="521" cy="192" r="6.5" fill="#fff"/>
+            <circle cx="523" cy="192" r="3" fill="#111"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>4. Slim Realist</h2>
+        <p>Most natural-looking option, with a flatter head-to-body flow and cleaner tail.</p>
+        <div class="preview">
+          <svg viewBox="0 0 640 420">
+            <defs>
+              <linearGradient id="s4" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#9be97b"/>
+                <stop offset="56%" stop-color="#58aa55"/>
+                <stop offset="100%" stop-color="#316d38"/>
+              </linearGradient>
+            </defs>
+            <path d="M96 206
+                     C142 191 201 188 266 189
+                     C326 189 375 179 416 156
+                     C445 140 471 133 494 136
+                     C518 139 535 154 539 172
+                     C543 191 533 205 514 210
+                     C495 215 476 210 463 198
+                     C452 187 450 172 457 161
+                     C464 151 477 145 493 145
+                     C471 144 447 151 422 168
+                     C383 195 335 207 277 208
+                     C214 209 161 207 119 217
+                     C101 221 90 218 88 212
+                     C86 207 89 202 96 206 Z"
+                  fill="url(#s4)" fill-opacity="0.72"/>
+            <circle cx="516" cy="173" r="6.5" fill="#fff"/>
+            <circle cx="518" cy="173" r="3" fill="#111"/>
+            <circle cx="516" cy="189" r="6.5" fill="#fff"/>
+            <circle cx="518" cy="189" r="3" fill="#111"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>5. Hero Cartoon</h2>
+        <p>More character in the face, but the body still stays one continuous mass.</p>
+        <div class="preview">
+          <svg viewBox="0 0 640 420">
+            <defs>
+              <linearGradient id="s5" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#a3f486"/>
+                <stop offset="56%" stop-color="#5cab58"/>
+                <stop offset="100%" stop-color="#2f6d37"/>
+              </linearGradient>
+            </defs>
+            <path d="M100 214
+                     C145 197 204 191 273 191
+                     C336 191 385 178 427 152
+                     C454 136 479 128 503 131
+                     C530 134 550 151 554 172
+                     C558 194 546 210 523 216
+                     C499 222 476 216 462 202
+                     C449 189 447 173 455 160
+                     C463 148 478 141 497 142
+                     C475 140 450 148 425 165
+                     C385 191 334 204 275 205
+                     C213 206 160 205 119 222
+                     C101 229 89 225 88 218
+                     C87 211 91 207 100 214 Z"
+                  fill="url(#s5)" fill-opacity="0.77"/>
+            <circle cx="527" cy="173" r="7" fill="#fff"/>
+            <circle cx="529" cy="173" r="3" fill="#111"/>
+            <circle cx="527" cy="192" r="7" fill="#fff"/>
+            <circle cx="529" cy="192" r="3" fill="#111"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>6. Long Tail Taper</h2>
+        <p>Most obvious full-body taper, with the rear half narrowing smoothly all the way out.</p>
+        <div class="preview">
+          <svg viewBox="0 0 640 420">
+            <defs>
+              <linearGradient id="s6" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#9ff181"/>
+                <stop offset="55%" stop-color="#5aac57"/>
+                <stop offset="100%" stop-color="#2f6c36"/>
+              </linearGradient>
+            </defs>
+            <path d="M88 225
+                     C134 203 199 194 274 191
+                     C337 189 386 174 426 147
+                     C451 130 474 123 496 126
+                     C521 130 540 146 546 166
+                     C552 187 541 205 519 211
+                     C496 217 475 212 461 199
+                     C449 187 446 171 453 159
+                     C461 148 475 142 493 141
+                     C472 140 447 147 421 165
+                     C380 193 330 206 271 205
+                     C205 204 151 202 107 233
+                     C94 242 82 242 78 235
+                     C74 229 77 224 88 225 Z"
+                  fill="url(#s6)" fill-opacity="0.74"/>
+            <circle cx="521" cy="167" r="6.5" fill="#fff"/>
+            <circle cx="523" cy="167" r="3" fill="#111"/>
+            <circle cx="521" cy="185" r="6.5" fill="#fff"/>
+            <circle cx="523" cy="185" r="3" fill="#111"/>
+          </svg>
+        </div>
+      </article>
+    </section>
+
+    <p class="footer">Reply with 1-6 and I’ll apply that continuous snake direction to the game.</p>
+  </body>
+  </html>

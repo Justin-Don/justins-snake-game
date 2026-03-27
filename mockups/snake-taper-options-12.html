@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>12 Snake Shape Options</title>
+    <style>
+      :root {
+        --page: #efe6d4;
+        --card: #fff9f0;
+        --line: #b79d79;
+        --text: #2f2417;
+        --muted: #705a42;
+        --field-a: #dfe9b0;
+        --field-b: #d2e09e;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 28px;
+        font-family: Georgia, serif;
+        color: var(--text);
+        background: linear-gradient(180deg, #f7f0e3, var(--page));
+      }
+
+      h1 {
+        margin: 0;
+        text-align: center;
+        font-size: clamp(2rem, 4vw, 3rem);
+      }
+
+      .intro {
+        max-width: 940px;
+        margin: 12px auto 24px;
+        text-align: center;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 18px;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 14px;
+        box-shadow: 0 12px 26px rgba(60, 41, 18, 0.12);
+      }
+
+      .card h2 {
+        margin: 6px 0;
+        font-size: 1.2rem;
+      }
+
+      .card p {
+        margin: 0 0 12px;
+        color: var(--muted);
+        line-height: 1.4;
+        min-height: 2.8em;
+      }
+
+      .preview {
+        aspect-ratio: 1.18;
+        border: 1px solid #cab18c;
+        border-radius: 14px;
+        overflow: hidden;
+        background:
+          linear-gradient(90deg, transparent 49%, rgba(84, 112, 53, 0.08) 50%, transparent 51%),
+          linear-gradient(transparent 49%, rgba(84, 112, 53, 0.08) 50%, transparent 51%),
+          linear-gradient(135deg, var(--field-a), var(--field-b));
+        background-size: 6.25% 100%, 100% 6.25%, cover;
+      }
+
+      svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .footer {
+        margin-top: 20px;
+        text-align: center;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>12 Snake Shape Options</h1>
+    <p class="intro">
+      These focus on a more snake-like silhouette: thicker neck and body near the head, then a progressive taper that keeps narrowing toward the tail. The idea is that growth would lengthen the fuller body while the tail remains slim.
+    </p>
+
+    <section class="grid">
+      <article class="card">
+        <h2>1. Cobra Lean</h2>
+        <p>Broadest near the head with a proud neck, then a clean narrowing run to the tail.</p>
+        <div class="preview"><svg viewBox="0 0 640 420"><defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a4f487"/><stop offset="55%" stop-color="#5cad58"/><stop offset="100%" stop-color="#2f6d37"/></linearGradient></defs><path d="M512 164 C472 138 428 138 392 164 C352 193 315 219 263 225 C212 231 166 222 133 201 C106 184 99 157 117 140 C140 119 184 113 238 119 C300 126 348 126 390 111 C432 96 479 102 516 124 C541 140 553 161 549 180 C544 203 526 214 501 214 C479 214 461 205 451 191 C441 178 442 162 454 152 C466 142 486 143 512 164 Z" fill="url(#g1)" fill-opacity="0.73"/><ellipse cx="515" cy="165" rx="46" ry="34" fill="rgba(96,176,87,0.93)" stroke="#2f6f36" stroke-width="3"/><circle cx="531" cy="156" r="6.5" fill="#fff"/><circle cx="533" cy="156" r="3" fill="#111"/><circle cx="531" cy="175" r="6.5" fill="#fff"/><circle cx="533" cy="175" r="3" fill="#111"/></svg></div>
+      </article>
+
+      <article class="card">
+        <h2>2. Python Sweep</h2>
+        <p>Heavier front body, long muscular middle, then a late taper into a fine tail.</p>
+        <div class="preview"><svg viewBox="0 0 640 420"><defs><linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#9df181"/><stop offset="54%" stop-color="#58ab55"/><stop offset="100%" stop-color="#306d37"/></linearGradient></defs><path d="M494 151 C456 129 414 132 376 159 C332 191 292 215 236 224 C188 231 147 221 119 202 C98 188 93 164 107 149 C128 126 170 117 224 120 C285 123 338 126 389 112 C432 100 471 104 502 121 C531 138 546 162 543 182 C540 201 525 214 502 217 C481 220 463 212 453 198 C442 184 444 166 456 155 C466 146 479 144 494 151 Z" fill="url(#g2)" fill-opacity="0.74"/><ellipse cx="499" cy="151" rx="43" ry="32" fill="rgba(96,176,87,0.92)" stroke="#2f6f36" stroke-width="3"/><circle cx="514" cy="143" r="6.5" fill="#fff"/><circle cx="516" cy="143" r="3" fill="#111"/><circle cx="514" cy="160" r="6.5" fill="#fff"/><circle cx="516" cy="160" r="3" fill="#111"/></svg></div>
+      </article>
+
+      <article class="card">
+        <h2>3. Viper Snap</h2>
+        <p>Compact, predatory head with a fast, obvious taper into a sharp tail.</p>
+        <div class="preview"><svg viewBox="0 0 640 420"><defs><linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a1f483"/><stop offset="52%" stop-color="#5bac57"/><stop offset="100%" stop-color="#2f6b36"/></linearGradient></defs><path d="M508 147 C466 126 425 131 392 161 C357 192 321 213 270 221 C219 228 172 218 139 197 C113 181 106 157 123 141 C146 121 190 115 243 121 C298 128 341 126 380 110 C421 93 468 97 506 118 C534 134 548 155 546 176 C543 198 526 212 501 216 C480 219 461 211 450 197 C440 184 441 169 451 158 C463 145 483 141 508 147 Z" fill="url(#g3)" fill-opacity="0.72"/><ellipse cx="511" cy="148" rx="45" ry="31" fill="rgba(95,175,86,0.92)" stroke="#2f6f36" stroke-width="3"/><circle cx="526" cy="140" r="6.5" fill="#fff"/><circle cx="528" cy="140" r="3" fill="#111"/><circle cx="526" cy="157" r="6.5" fill="#fff"/><circle cx="528" cy="157" r="3" fill="#111"/></svg></div>
+      </article>
+
+      <article class="card">
+        <h2>4. Garden Snake</h2>
+        <p>Slimmer natural profile with a long steady taper, closest to a real small snake.</p>
+        <div class="preview"><svg viewBox="0 0 640 420"><defs><linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#9df081"/><stop offset="53%" stop-color="#58aa55"/><stop offset="100%" stop-color="#316d39"/></linearGradient></defs><path d="M504 229 C470 246 431 242 396 218 C359 192 319 168 265 158 C213 149 166 157 133 174 C109 187 101 205 114 220 C133 241 181 251 238 246 C292 241 338 217 374 186 C406 159 441 145 480 151 C514 157 534 178 535 200 C536 220 522 233 501 236 C481 238 463 231 452 219 C442 208 442 193 452 181 C463 169 481 169 504 229 Z" fill="url(#g4)" fill-opacity="0.71"/><ellipse cx="507" cy="223" rx="40" ry="29" fill="rgba(95,175,86,0.9)" stroke="#2f6f36" stroke-width="3"/><circle cx="521" cy="215" r="6.5" fill="#fff"/><circle cx="523" cy="215" r="3" fill="#111"/><circle cx="521" cy="231" r="6.5" fill="#fff"/><circle cx="523" cy="231" r="3" fill="#111"/></svg></div>
+      </article>
+
+      <article class="card">
+        <h2>5. Thick Neck</h2>
+        <p>Pronounced neck bulge after the head, then a continuous reduction toward the tail.</p>
+        <div class="preview"><svg viewBox="0 0 640 420"><defs><linearGradient id="g5" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a3f486"/><stop offset="52%" stop-color="#5aad58"/><stop offset="100%" stop-color="#2e6c36"/></linearGradient></defs><path d="M520 165 C478 136 432 139 397 170 C361 202 322 222 272 228 C220 235 172 226 138 204 C111 186 104 158 123 140 C149 116 193 111 247 120 C288 127 323 132 354 130 C379 128 401 119 423 108 C458 91 497 98 526 120 C548 138 559 159 555 179 C551 201 534 214 509 216 C486 218 467 209 456 195 C446 181 447 165 459 154 C472 143 491 144 520 165 Z" fill="url(#g5)" fill-opacity="0.74"/><ellipse cx="521" cy="165" rx="47" ry="35" fill="rgba(96,176,87,0.93)" stroke="#2f6f36" stroke-width="3"/><circle cx="538" cy="156" r="6.5" fill="#fff"/><circle cx="540" cy="156" r="3" fill="#111"/><circle cx="538" cy="175" r="6.5" fill="#fff"/><circle cx="540" cy="175" r="3" fill="#111"/></svg></div>
+      </article>
+
+      <article class="card">
+        <h2>6. Needle Tail</h2>
+        <p>Most aggressive taper, with the back third narrowing hard into a true whip tail.</p>
+        <div class="preview"><svg viewBox="0 0 640 420"><defs><linearGradient id="g6" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#9ef281"/><stop offset="50%" stop-color="#59ab56"/><stop offset="100%" stop-color="#2f6b36"/></linearGradient></defs><path d="M497 244 C465 258 431 254 393 228 C353 201 313 178 259 172 C207 166 161 174 128 191 C107 202 101 219 114 232 C134 252 183 261 240 257 C304 252 356 224 393 189 C424 160 450 151 479 154 C509 157 528 173 530 193 C533 212 520 226 499 229 C481 231 466 225 458 214 C449 202 451 190 461 181 C470 172 482 172 497 244 Z" fill="url(#g6)" fill-opacity="0.7"/><ellipse cx="500" cy="236" rx="39" ry="28" fill="rgba(95,175,86,0.9)" stroke="#2f6f36" stroke-width="3"/><circle cx="513" cy="228" r="6.5" fill="#fff"/><circle cx="515" cy="228" r="3" fill="#111"/><circle cx="513" cy="244" r="6.5" fill="#fff"/><circle cx="515" cy="244" r="3" fill="#111"/></svg></div>
+      </article>
+
+      <article class="card">
+        <h2>7. Sidewinder</h2>
+        <p>Lower, longer body with a stretched serpentine feel and a fine tail finish.</p>
+        <div class="preview"><svg viewBox="0 0 640 420"><defs><linearGradient id="g7" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#9df180"/><stop offset="55%" stop-color="#5aac57"/><stop offset="100%" stop-color="#316d38"/></linearGradient></defs><path d="M507 203 C469 224 426 220 390 196 C351 170 313 151 260 145 C208 139 160 149 127 167 C103 180 98 198 112 213 C132 233 181 242 238 236 C296 230 345 205 383 175 C414 151 447 140 482 146 C517 153 537 174 538 196 C539 216 525 228 505 231 C485 234 466 227 455 215 C445 203 445 188 455 177 C467 164 486 166 507 203 Z" fill="url(#g7)" fill-opacity="0.72"/><ellipse cx="510" cy="199" rx="42" ry="30" fill="rgba(95,175,86,0.91)" stroke="#2f6f36" stroke-width="3"/><circle cx="525" cy="190" r="6.5" fill="#fff"/><circle cx="527" cy="190" r="3" fill="#111"/><circle cx="525" cy="207" r="6.5" fill="#fff"/><circle cx="527" cy="207" r="3" fill="#111"/></svg></div>
+      </article>
+
+      <article class="card">
+        <h2>8. Hunter Arc</h2>
+        <p>Curved stalking shape with a thicker front half and a measured tail taper.</p>
+        <div class="preview"><svg viewBox="0 0 640 420"><defs><linearGradient id="g8" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a1f383"/><stop offset="53%" stop-color="#5bac57"/><stop offset="100%" stop-color="#2f6c36"/></linearGradient></defs><path d="M513 176 C473 145 426 144 391 174 C355 204 318 228 267 234 C216 240 169 231 136 209 C109 191 102 163 121 145 C146 120 191 114 246 121 C304 128 350 126 388 110 C425 95 470 99 506 120 C533 136 548 157 546 177 C544 198 528 212 504 216 C482 219 463 211 452 197 C442 183 444 167 455 156 C467 144 487 147 513 176 Z" fill="url(#g8)" fill-opacity="0.73"/><ellipse cx="515" cy="176" rx="45" ry="33" fill="rgba(96,176,87,0.92)" stroke="#2f6f36" stroke-width="3"/><circle cx="531" cy="167" r="6.5" fill="#fff"/><circle cx="533" cy="167" r="3" fill="#111"/><circle cx="531" cy="185" r="6.5" fill="#fff"/><circle cx="533" cy="185" r="3" fill="#111"/></svg></div>
+      </article>
+
+      <article class="card">
+        <h2>9. Realist Narrow</h2>
+        <p>Less stylized and more biologically plausible, with a steady full-body taper.</p>
+        <div class="preview"><svg viewBox="0 0 640 420"><defs><linearGradient id="g9" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#9af07d"/><stop offset="54%" stop-color="#57aa54"/><stop offset="100%" stop-color="#2f6b36"/></linearGradient></defs><path d="M503 160 C466 139 426 141 390 166 C350 193 310 217 257 223 C207 228 163 220 132 201 C108 187 102 164 118 149 C140 128 181 121 233 124 C290 128 340 127 387 112 C426 100 468 103 500 119 C526 132 542 153 541 173 C541 193 527 207 505 211 C485 215 467 208 457 196 C447 184 448 169 458 160 C469 150 484 149 503 160 Z" fill="url(#g9)" fill-opacity="0.7"/><ellipse cx="505" cy="160" rx="41" ry="30" fill="rgba(95,175,86,0.91)" stroke="#2f6f36" stroke-width="3"/><circle cx="519" cy="152" r="6.5" fill="#fff"/><circle cx="521" cy="152" r="3" fill="#111"/><circle cx="519" cy="168" r="6.5" fill="#fff"/><circle cx="521" cy="168" r="3" fill="#111"/></svg></div>
+      </article>
+
+      <article class="card">
+        <h2>10. Muscular Midsection</h2>
+        <p>Holds more width through the middle, but still narrows cleanly into a slim tail.</p>
+        <div class="preview"><svg viewBox="0 0 640 420"><defs><linearGradient id="g10" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a0f281"/><stop offset="52%" stop-color="#5bac57"/><stop offset="100%" stop-color="#2f6d37"/></linearGradient></defs><path d="M515 159 C475 133 431 136 394 165 C355 195 318 216 268 223 C216 230 169 221 136 200 C110 183 104 157 121 140 C145 117 188 112 241 119 C279 124 316 130 352 131 C381 131 406 123 430 112 C467 95 503 100 530 121 C552 138 562 158 557 178 C553 199 536 212 511 214 C487 216 467 207 456 193 C445 179 446 163 458 152 C470 142 490 143 515 159 Z" fill="url(#g10)" fill-opacity="0.74"/><ellipse cx="517" cy="159" rx="46" ry="34" fill="rgba(96,176,87,0.93)" stroke="#2f6f36" stroke-width="3"/><circle cx="533" cy="150" r="6.5" fill="#fff"/><circle cx="535" cy="150" r="3" fill="#111"/><circle cx="533" cy="169" r="6.5" fill="#fff"/><circle cx="535" cy="169" r="3" fill="#111"/></svg></div>
+      </article>
+
+      <article class="card">
+        <h2>11. Fine Tail Natural</h2>
+        <p>Most natural-looking tail finish, with the narrowest back end of the set.</p>
+        <div class="preview"><svg viewBox="0 0 640 420"><defs><linearGradient id="g11" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#9ff282"/><stop offset="53%" stop-color="#59ab56"/><stop offset="100%" stop-color="#2f6c36"/></linearGradient></defs><path d="M501 236 C468 252 432 248 393 222 C352 194 311 169 257 162 C205 155 159 164 127 182 C106 194 100 211 112 225 C131 245 179 255 235 251 C298 246 350 219 388 183 C420 154 446 145 475 148 C505 152 523 169 526 189 C529 209 516 222 496 226 C479 229 464 223 455 212 C447 201 448 189 458 180 C467 172 479 172 501 236 Z" fill="url(#g11)" fill-opacity="0.69"/><ellipse cx="503" cy="229" rx="39" ry="28" fill="rgba(95,175,86,0.9)" stroke="#2f6f36" stroke-width="3"/><circle cx="516" cy="221" r="6.5" fill="#fff"/><circle cx="518" cy="221" r="3" fill="#111"/><circle cx="516" cy="237" r="6.5" fill="#fff"/><circle cx="518" cy="237" r="3" fill="#111"/></svg></div>
+      </article>
+
+      <article class="card">
+        <h2>12. Balanced Realist</h2>
+        <p>Middle ground between natural and stylized. Strong head, believable taper, clear tail.</p>
+        <div class="preview"><svg viewBox="0 0 640 420"><defs><linearGradient id="g12" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a1f383"/><stop offset="54%" stop-color="#5cad58"/><stop offset="100%" stop-color="#306d38"/></linearGradient></defs><path d="M509 168 C469 141 425 142 389 170 C350 201 311 223 259 229 C208 235 162 226 130 205 C105 188 99 161 117 144 C141 121 184 115 237 121 C295 127 344 127 389 112 C429 98 472 102 506 121 C532 136 547 157 545 177 C542 198 527 211 504 214 C482 216 463 208 452 195 C442 181 443 166 454 155 C465 144 484 144 509 168 Z" fill="url(#g12)" fill-opacity="0.72"/><ellipse cx="511" cy="168" rx="44" ry="32" fill="rgba(96,176,87,0.92)" stroke="#2f6f36" stroke-width="3"/><circle cx="526" cy="159" r="6.5" fill="#fff"/><circle cx="528" cy="159" r="3" fill="#111"/><circle cx="526" cy="177" r="6.5" fill="#fff"/><circle cx="528" cy="177" r="3" fill="#111"/></svg></div>
+      </article>
+    </section>
+
+    <p class="footer">Reply with 1-12 and I’ll apply that snake body direction to the game.</p>
+  </body>
+  </html>

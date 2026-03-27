@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake Mockup 1</title>
+    <style>
+      :root {
+        --bg: #efe4c8;
+        --panel: #fff9ee;
+        --line: #b49662;
+        --text: #2e2314;
+        --grass-a: #dfe9b0;
+        --grass-b: #d2e09e;
+        --snake: #4e9b50;
+        --snake-dark: #2f6f36;
+        --mouse: #8f8a87;
+        --pink: #d58ea4;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at top, #f8f2e4, var(--bg));
+        font-family: Georgia, serif;
+        color: var(--text);
+        padding: 24px;
+      }
+      .card {
+        width: min(92vw, 720px);
+        background: var(--panel);
+        border: 2px solid var(--line);
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 18px 45px rgba(68, 46, 15, 0.18);
+      }
+      h1, p { margin: 0; }
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-size: 0.78rem;
+        color: #7a6340;
+      }
+      h1 {
+        margin-top: 8px;
+        font-size: clamp(2rem, 4vw, 3rem);
+        text-align: center;
+      }
+      .board {
+        position: relative;
+        margin-top: 18px;
+        aspect-ratio: 1;
+        border-radius: 22px;
+        overflow: hidden;
+        border: 2px solid #98a56f;
+        background:
+          linear-gradient(90deg, transparent 49%, rgba(84, 112, 53, 0.08) 50%, transparent 51%),
+          linear-gradient(transparent 49%, rgba(84, 112, 53, 0.08) 50%, transparent 51%),
+          linear-gradient(135deg, var(--grass-a), var(--grass-b));
+        background-size: 6.25% 100%, 100% 6.25%, cover;
+      }
+      .snake-segment {
+        position: absolute;
+        width: 10%;
+        height: 10%;
+        border-radius: 999px;
+        background: radial-gradient(circle at 35% 35%, #7fd46b, var(--snake));
+        border: 2px solid var(--snake-dark);
+        box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.08);
+      }
+      .head {
+        width: 11%;
+        height: 11%;
+      }
+      .eye {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: white;
+        border-radius: 50%;
+        top: 18px;
+        right: 18px;
+      }
+      .eye::after {
+        content: "";
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: #000;
+        border-radius: 50%;
+        top: 3px;
+        left: 3px;
+      }
+      .tongue {
+        position: absolute;
+        width: 22px;
+        height: 4px;
+        background: var(--pink);
+        right: -18px;
+        top: 30px;
+        border-radius: 999px;
+      }
+      .tongue::before,
+      .tongue::after {
+        content: "";
+        position: absolute;
+        width: 10px;
+        height: 2px;
+        background: var(--pink);
+        right: -6px;
+      }
+      .tongue::before { top: -2px; transform: rotate(22deg); }
+      .tongue::after { top: 4px; transform: rotate(-22deg); }
+      .mouse {
+        position: absolute;
+        width: 11%;
+        height: 9%;
+        right: 15%;
+        top: 24%;
+        background: var(--mouse);
+        border-radius: 60% 50% 55% 55%;
+        box-shadow: inset -6px -5px 0 rgba(0, 0, 0, 0.12);
+      }
+      .mouse::before,
+      .mouse::after {
+        content: "";
+        position: absolute;
+        width: 26%;
+        height: 34%;
+        top: -10%;
+        background: #a9a2a0;
+        border-radius: 50%;
+      }
+      .mouse::before { left: 14%; }
+      .mouse::after { right: 16%; }
+      .tail {
+        position: absolute;
+        width: 58px;
+        height: 58px;
+        border: 3px solid transparent;
+        border-right-color: #c48da2;
+        border-bottom-color: #c48da2;
+        border-radius: 50%;
+        right: -36px;
+        top: 8px;
+        transform: rotate(-28deg);
+      }
+      .hud {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 16px;
+        font-size: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="card">
+      <p class="eyebrow">Mockup Option 1</p>
+      <h1>Arcade Cartoon</h1>
+      <div class="board">
+        <div class="snake-segment head" style="left: 54%; top: 48%;">
+          <span class="eye"></span>
+          <span class="tongue"></span>
+        </div>
+        <div class="snake-segment" style="left: 45%; top: 48%;"></div>
+        <div class="snake-segment" style="left: 36%; top: 48%;"></div>
+        <div class="snake-segment" style="left: 27%; top: 48%;"></div>
+        <div class="snake-segment" style="left: 27%; top: 57%;"></div>
+        <div class="snake-segment" style="left: 36%; top: 57%;"></div>
+        <div class="mouse"><span class="tail"></span></div>
+      </div>
+      <div class="hud">
+        <p>Justin's First Application</p>
+        <p>Round, playful snake and a clear mouse target</p>
+      </div>
+    </section>
+  </body>
+  </html>

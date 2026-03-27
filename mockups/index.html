@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake Mockup Comparison</title>
+    <style>
+      :root {
+        --page: #efe5d4;
+        --panel: #fff9f0;
+        --line: #b99d7b;
+        --text: #2f2417;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 28px;
+        font-family: Georgia, serif;
+        background: linear-gradient(180deg, #f6efe3, var(--page));
+        color: var(--text);
+      }
+
+      h1 {
+        margin: 0;
+        text-align: center;
+        font-size: clamp(2rem, 4vw, 3rem);
+      }
+
+      .intro {
+        max-width: 840px;
+        margin: 12px auto 24px;
+        text-align: center;
+        line-height: 1.5;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 18px;
+        align-items: start;
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 14px;
+        box-shadow: 0 12px 28px rgba(60, 41, 18, 0.12);
+      }
+
+      .card h2 {
+        margin: 6px 0 4px;
+        font-size: 1.35rem;
+      }
+
+      .card p {
+        margin: 0 0 12px;
+        color: #6f5a42;
+      }
+
+      iframe {
+        width: 100%;
+        aspect-ratio: 1 / 1.22;
+        border: 1px solid #ccb28e;
+        border-radius: 12px;
+        background: white;
+      }
+
+      .footer {
+        margin-top: 20px;
+        text-align: center;
+        color: #6f5a42;
+      }
+
+      @media (max-width: 720px) {
+        body {
+          padding: 18px;
+        }
+
+        .layout {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Snake Visual Comparison</h1>
+    <p class="intro">
+      All three directions are shown below on one page. Pick the one you want me to apply to the actual game.
+    </p>
+
+    <section class="layout">
+      <article class="card">
+        <h2>Option 1: Arcade Cartoon</h2>
+        <p>Rounded snake, playful head, and a clear little mouse target.</p>
+        <iframe src="./option-1-arcade-cartoon.html" title="Option 1 preview"></iframe>
+      </article>
+
+      <article class="card">
+        <h2>Option 2: Retro Pixel</h2>
+        <p>Game Boy style screen with pixel snake and pixel mouse.</p>
+        <iframe src="./option-2-retro-pixel.html" title="Option 2 preview"></iframe>
+      </article>
+
+      <article class="card">
+        <h2>Option 3: Storybook Organic</h2>
+        <p>Soft illustrated look with a more natural snake shape.</p>
+        <iframe src="./option-3-storybook-organic.html" title="Option 3 preview"></iframe>
+      </article>
+    </section>
+
+    <p class="footer">Reply with 1, 2, or 3 and I’ll apply that direction to the game.</p>
+  </body>
+  </html>
